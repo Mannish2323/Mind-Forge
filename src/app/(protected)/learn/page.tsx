@@ -1,82 +1,32 @@
-import Link from 'next/link';
-
-const modules = [
-  {
-    href: '/learn/vocabulary',
-    title: 'Vocabulary',
-    description: 'Learn words and phrases',
-    icon: '📝',
-    color: 'var(--color-primary)',
-    progress: 0,
-  },
-  {
-    href: '/learn/kanji',
-    title: 'Kanji',
-    description: 'Master Chinese characters',
-    icon: '㊙️',
-    color: 'var(--color-accent)',
-    progress: 0,
-  },
-  {
-    href: '/learn/grammar',
-    title: 'Grammar',
-    description: 'Understand sentence structures',
-    icon: '📖',
-    color: 'var(--color-secondary)',
-    progress: 0,
-  },
-  {
-    href: '/learn/jlpt',
-    title: 'JLPT Prep',
-    description: 'Practice for the exam',
-    icon: '🎯',
-    color: 'var(--color-warning)',
-    progress: 0,
-  },
-];
-
+import { BookOpen, Info } from "lucide-react";
+import { PageHeading, Pill, SectionHeading } from "@/components/studio/ui";
+import { ModuleGrid } from "@/components/learning/module-grid";
 export default function LearnPage() {
   return (
-    <div>
-      <h1 className="text-3xl font-bold mb-2">Learn 📚</h1>
-      <p className="text-[var(--color-text-muted)] mb-8">
-        Choose a module to start learning.
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {modules.map((mod) => (
-          <Link
-            key={mod.href}
-            href={mod.href}
-            className="p-6 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-surface-light)] hover:border-[var(--color-primary)] transition-all group"
-          >
-            <div className="flex items-start justify-between">
-              <div>
-                <div className="text-3xl mb-3">{mod.icon}</div>
-                <h3 className="text-xl font-semibold mb-1 group-hover:text-[var(--color-primary-light)] transition-colors">
-                  {mod.title}
-                </h3>
-                <p className="text-sm text-[var(--color-text-muted)]">
-                  {mod.description}
-                </p>
-              </div>
-              <span className="text-sm text-[var(--color-text-muted)]">
-                {mod.progress}%
-              </span>
-            </div>
-            {/* Progress Bar */}
-            <div className="mt-4 h-2 rounded-full bg-[var(--color-surface-light)]">
-              <div
-                className="h-full rounded-full transition-all"
-                style={{
-                  width: `${mod.progress}%`,
-                  backgroundColor: mod.color,
-                }}
-              />
-            </div>
-          </Link>
-        ))}
+    <>
+      <PageHeading
+        eyebrow="学ぶ · LEARNING PATH"
+        title="Your learning shelf"
+        description="Practice useful Japanese, explore the characters and sentence patterns, and return to your account review queue."
+        action={
+          <Pill tone="rose">
+            <BookOpen size={13} /> Study room
+          </Pill>
+        }
+      />
+      <SectionHeading
+        title="Choose your next page"
+        description="Starter lessons are clearly separated from synced account reviews."
+      />
+      <ModuleGrid />
+      <div className="mf-local-note mt-5">
+        <Info size={18} />
+        <div>
+          <strong>More curriculum is in development.</strong> Starter questions
+          are original beginner practice, not the complete N5–N1 curriculum.
+          Account progress requires the verified learning backend.
+        </div>
       </div>
-    </div>
+    </>
   );
 }
